@@ -1,0 +1,114 @@
+/* Toggle button */
+.sidebar {
+  width: 260px;
+  background: #2c3e50;
+  color: #fff;
+  min-height: 100vh;
+  padding: 1rem;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.sidebar-toggle-btn {
+  height: 40px;
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute; /* relative to sidebar */
+  top: 10px; /* adjust vertical */
+  right: -40px; /* sticks just outside sidebar */
+  background-color: rgb(241, 239, 239);
+  color: rgb(26, 24, 24);
+  border: none;
+  padding: 4px;
+  margin: auto;
+  cursor: pointer;
+  font-size: 30px;
+  border-radius: 4px;
+  z-index: 1100;
+}
+
+/* Hide button on screens wider than 768px */
+@media (min-width: 769px) {
+  .sidebar-toggle-btn {
+    display: none;
+  }
+}
+
+.sidebar-header {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background: #333;
+  color: #fff;
+}
+
+/* Sidebar links */
+.sidebar-item,
+.sidebar-button {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: none;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  border-radius: 4px;
+}
+
+.sidebar-item:hover,
+.sidebar-button:hover {
+  background: #34495e;
+}
+
+/* Submenu */
+.submenu {
+  padding-left: 1.2rem;
+}
+
+.submenu-item {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  font-size: 1.05rem;
+  border-radius: 4px;
+}
+
+.submenu-item:hover {
+  background: #3b5168;
+}
+
+/* Arrow icon */
+.arrow {
+  float: right;
+  font-size: 0.8rem;
+}
+
+.arrow.up {
+  transform: rotate(180deg);
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px; /* hidden off-screen */
+    height: 100%;
+    z-index: 1000;
+  }
+  .sidebar.open {
+    left: 0; /* slide in */
+  }
+}
